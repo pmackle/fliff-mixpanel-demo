@@ -414,7 +414,8 @@ window.loadMixpanelSnippet = function(){
 'use strict';
 
 /* ======================= Config ======================= */
-var TOKEN_PLACEHOLDER = '1eff88ee46ac69ebc66474f4b2176b81';
+var TOKEN_PLACEHOLDER = 'YOUR_MIXPANEL_PROJECT_TOKEN';
+var DEFAULT_TOKEN = '1eff88ee46ac69ebc66474f4b2176b81';
 var FLAG_KEY = 'promo-carousel-layout';
 var APP_VERSION = '6.12.0-demo';
 var LS = { token:'fliffdemo.token', state:'fliffdemo.state', variant:'fliffdemo.variant', friction:'fliffdemo.friction' };
@@ -431,7 +432,7 @@ if (qs.get('variant')) {
   var qv = qs.get('variant');
   if (qv === 'auto') store.del(LS.variant); else if (qv === 'control' || qv === 'single_offer') store.set(LS.variant, qv);
 }
-var TOKEN = store.get(LS.token, TOKEN_PLACEHOLDER);
+var TOKEN = store.get(LS.token, DEFAULT_TOKEN);
 var LIVE = !!TOKEN && TOKEN !== TOKEN_PLACEHOLDER;
 var FRICTION = Object.assign({ slowGeo:true, brokenLogin:true, kycFail:true }, store.get(LS.friction, {}));
 
